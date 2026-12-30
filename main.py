@@ -1,7 +1,7 @@
 import csv
 from pathlib import Path
 
-DATA_FILE = Path("student.txt")
+DATA_FILE = Path(__file__).with_name("student.txt")
 
 
 def load_students():
@@ -46,7 +46,7 @@ def add_student():
 def remove_student():
     target = input("Enter the student's name to remove: ").strip().casefold()
     students = load_students()
-    remaining = [s for s in students if s["name"].casefold() != target]
+    remaining = [student for student in students if student["name"].casefold() != target]
     if len(remaining) == len(students):
         print("Student not found.")
         return
@@ -73,8 +73,12 @@ def edit_student():
 
 
 def main():
-    actions = {"1": view_student_details, "2": add_student,
-               "3": remove_student, "4": edit_student}
+    actions = {
+        "1": view_student_details,
+        "2": add_student,
+        "3": remove_student,
+        "4": edit_student,
+    }
     while True:
         print("\n" + "=" * 12 + " STUDENT PORTAL " + "=" * 12)
         print("1. View student records\n2. Add a student\n3. Remove a student")
