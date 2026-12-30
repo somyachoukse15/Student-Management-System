@@ -1,208 +1,52 @@
-# Student Management System (Python)
+# Student Management System
 
-## 📌 Project Overview
+A beginner-friendly, menu-driven **Student Management System** built with Python. It stores student records in a local text file and supports basic Create, Read, Update, and Delete (CRUD) operations.
 
-The **Student Management System** is a simple command-line application built using Python. It allows users to manage student records stored in a text file (`student.txt`). The project demonstrates basic file handling, functions, loops, and CRUD (Create, Read, Update, Delete) operations.
+## Features
+- View all saved student records
+- Add a student with name, age, and grade
+- Edit an existing student's details
+- Remove a student by name
+- Keep records between program runs using `student.txt`
+- Validate menu choices and basic student input
 
----
+## Tech stack and concepts
+- Python 3
+- File handling with `pathlib`
+- CSV reading and writing
+- Functions, loops, conditionals, lists, and dictionaries
+- CRUD operations and input validation
 
-## ✨ Features
-
-* 📄 View all student records
-* ➕ Add a new student
-* ❌ Remove an existing student
-* ✏️ Edit student information
-* 💾 Store data permanently using a text file
-
----
-
-## 📂 Project Structure
-
+## Project structure
 ```text
 Student-Management-System/
-│
-├── main.py          # Main Python program
-├── student.txt      # Stores student records
-└── README.md        # Project documentation
+├── main.py
+├── student.txt
+└── README.md
 ```
 
----
-
-## 🛠 Technologies Used
-
-* Python 3
-* File Handling
-* Functions
-* Loops
-* Conditional Statements
-
----
-
-## 📋 Student Record Format
-
-Each student is stored in the following format:
-
-```text
-Name,Age,Grade
-```
-
-Example:
-
-```text
-John,20,A
-Emma,19,B+
-Alex,21,A+
-```
-
----
-
-## 🚀 How to Run
-
-### 1. Clone the repository
-
+## Run locally
 ```bash
-git clone <repository-url>
-```
-
-Or download the project folder.
-
-### 2. Navigate to the project directory
-
-```bash
+git clone https://github.com/somyachoukse15/Student-Management-System.git
 cd Student-Management-System
-```
-
-### 3. Create the data file
-
-Create a file named:
-
-```text
-student.txt
-```
-
-Leave it empty or add student records using the format shown above.
-
-### 4. Run the program
-
-```bash
 python main.py
 ```
+The application creates `student.txt` in the project folder if it does not exist.
 
----
+## Data format
+Records are stored as CSV rows with three fields: name, age, and grade. The program reads and writes the file using Python's built-in `csv` module.
 
-## 📖 Menu Options
+## Current scope
+This is a command-line learning project. It does not currently include a database, authentication, a graphical interface, or automated tests.
 
-When the program starts, the following menu is displayed:
+## Possible next improvements
+- Add unique student IDs
+- Search and sort student records
+- Add automated tests with `unittest` or `pytest`
+- Move storage to SQLite
+- Build a graphical interface or web application
 
-```text
-WELCOME TO THE STUDENT PORTAL
+## Author
+**Somya Choukse** — B.Tech CSE, Data Science
 
-Press 1 to see student data
-Press 2 to add more student
-Press 3 to remove student
-Press 4 to edit student
-```
-
-Choose an option by entering the corresponding number.
-
----
-
-## ⚙️ Available Operations
-
-### 1. View Student Details
-
-Displays all student records stored in `student.txt`.
-
----
-
-### 2. Add New Student
-
-Prompts the user to enter:
-
-* Student Name
-* Student Age
-* Student Grade
-
-The record is then appended to the file.
-
----
-
-### 3. Remove Student
-
-Enter the student's name to delete their record.
-
-If the student does not exist, an appropriate message is displayed.
-
----
-
-### 4. Edit Student
-
-Searches for a student by name.
-
-If found, the program asks for updated:
-
-* Name
-* Age
-* Grade
-
-The existing record is replaced with the new information.
-
----
-
-## 📌 Sample Data
-
-```text
-Rahul,20,A
-Priya,19,B+
-Ankit,21,A+
-```
-
----
-
-## 📚 Concepts Demonstrated
-
-* Python Functions
-* File Handling (`read`, `write`, `append`)
-* Loops
-* Conditional Statements
-* Lists
-* String Manipulation
-* Basic CRUD Operations
-
----
-
-## 🔮 Future Improvements
-
-Some enhancements that can be added:
-
-* Input validation
-* Search student by name
-* Sort students
-* Store data in CSV format
-* Use a database (SQLite/MySQL)
-* Graphical User Interface (Tkinter)
-* Exception handling
-* Unique Student IDs
-* Exit the application properly after selecting the Exit option
-
----
-
-## ⚠️ Known Issue
-
-The current implementation prints **"Exiting the program. Good bye!"** when option **5** is selected, but it does **not** actually terminate because the `while` loop continues.
-
-You can fix it by adding:
-
-```python
-elif option == 5:
-    print("Exiting the program. Good bye!")
-    break
-```
-
----
-
-## 👨‍💻 Author
-
-**Somya Choukse**
-
-Python Mini Project – Student Management System
+[GitHub Profile](https://github.com/somyachoukse15)
