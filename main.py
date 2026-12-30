@@ -1,101 +1,94 @@
-def main():
-    greet()
-    
-    # try:
-    while True:
-        option= int(input("Enter your choice between 1 to 5: "))
-        if option==1:
-            view_student_details()
-        elif option==2:
-            add_new_students()
-        elif option==3:
-            remove_student()
-        elif option==4:
-            edit_student()
-        elif option==5:
-            print("Exiting the program. Good bye!") 
-        else:
-            print("Invalid option!! Please select a valid option from the menu")
-                
-    # except Exception as e:
-    #     print("Invalid option!! Please select a valid option from the menu",e)
+import csv
+from pathlib import Path
+
+DATA_FILE = Path("student.txt")
+
+
+def load_students():
+    """Load student records from the CSV-formatted text file."""
+    if not DATA_FILE.exists():
+        DATA_FILE.touch()
+    with DATA_FILE.open("r", newline="", encoding="utf-8") as file:
+        return list(csv.DictReader(file, fieldnames=["name", "age", "grade"]))
+
+
+def save_students(students):
+    """Save all student records to the data file."""
+    with DATA_FILE.open("w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=["name", "age", "grade"])
+        writer.writerows(students)
+
 
 def view_student_details():
-    with open("student.txt","r") as file:
-        students=file.readlines()
-        if not students:
-            print("No student found")
-        else:
-            print("Student details")
-            for student in students:
-                print(student.strip())
+    students = load_students()
+    if not students:
+        print("No student records found.")
+        return
+    print("\nSTUDENT RECORDS")
+    print("-" * 40)
+    for student in students:
+        print(f"Name: {student['name']} | Age: {student['age']} | Grade: {student['grade']}")
 
-def add_new_students():
-    name=input("Enter student's name:")
-    age=input("Enter student's age:")
-    grade=input("Enter student's grade:")
-    
-    with open("student.txt","a") as file:
-        file.write(f"{name},{age},{grade}\n")
-        
+
+def add_student():
+    name = input("Enter student's name: ").strip()
+    age = input("Enter student's age: ").strip()
+    grade = input("Enter student's grade: ").strip()
+    if not name or not age.isdigit() or not grade:
+        print("Please enter a name, a valid whole-number age, and a grade.")
+        return
+    students = load_students()
+    students.append({"name": name, "age": age, "grade": grade})
+    save_students(students)
+    print("Student added successfully.")
+
+
 def remove_student():
-    remove_name=input("Enter the name of student you want to remove: ")
-    new_students=[]
-    with open("student.txt","r") as file:
-        students=file.readlines()
-        found=False
-        for  student in students:
-            name = student.split(",")[0]
-            if remove_name!=name:
-                new_students.append(student)
-            else: 
-                found=True
-        if found!=True:
-            print("Student not found")
-        else:
-            with open("student.txt","w") as file:
-                    file.writelines(new_students)
-                    print(new_students)
-                    print("Student's name has been succesfully removed")
-           
+    target = input("Enter the student's name to remove: ").strip().casefold()
+    students = load_students()
+    remaining = [s for s in students if s["name"].casefold() != target]
+    if len(remaining) == len(students):
+        print("Student not found.")
+        return
+    save_students(remaining)
+    print("Student record(s) removed successfully.")
+
+
 def edit_student():
-    updated_name=input("Enter the name of student you want to updated: ") 
-    new_students=[]
-    with open("student.txt","r") as file:
-        students=file.readlines()
-        found=-1
-        for  student in students:
-            name = student.split(",")[0]
-            if updated_name==name:
-                found=True 
-                new_data=get_updated_data_from_user()
-                new_students.append(new_data)
+    target = input("Enter the student's current name: ").strip().casefold()
+    students = load_students()
+    for student in students:
+        if student["name"].casefold() == target:
+            name = input("Enter updated name: ").strip()
+            age = input("Enter updated age: ").strip()
+            grade = input("Enter updated grade: ").strip()
+            if not name or not age.isdigit() or not grade:
+                print("Invalid details. No changes were saved.")
+                return
+            student.update({"name": name, "age": age, "grade": grade})
+            save_students(students)
+            print("Student record updated successfully.")
+            return
+    print("Student not found.")
 
-            else:
-                new_students.append(student)
-        if found==-1:
-            print("Student not found")
+
+def main():
+    actions = {"1": view_student_details, "2": add_student,
+               "3": remove_student, "4": edit_student}
+    while True:
+        print("\n" + "=" * 12 + " STUDENT PORTAL " + "=" * 12)
+        print("1. View student records\n2. Add a student\n3. Remove a student")
+        print("4. Edit a student\n5. Exit")
+        choice = input("Choose an option (1-5): ").strip()
+        if choice == "5":
+            print("Goodbye!")
+            break
+        action = actions.get(choice)
+        if action:
+            action()
         else:
-            with open("student.txt","w") as file:
-                    file.writelines(new_students)
-                    print(new_students)
-                    print("Student's data has been updated sucessfully")
+            print("Invalid choice. Please select a number from 1 to 5.")
 
 
-def get_updated_data_from_user():
-    updated_name=input("Enter corrected student's name:")
-    updated_age=input("Enter corrected student's age:")
-    updated_grade=input("Enter corrected student's grade:")
-    new_data=f"{updated_name},{updated_age},{updated_grade}\n"
-
-    return new_data
-
-def greet():
-    print("#############################WELCOME TO THE STUDENT PORTAL#############################")
-    print("Please select an option from the menu below")
-    print("Press 1 to see student data")
-    print("Press 2 to add more student")
-    print("Press 3 to remove student")
-    print("Press 4 to edit student")
-if __name__=="__main__":
-        main()
+if __name__ == "__main__":
+    main()
